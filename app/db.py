@@ -54,6 +54,8 @@ async def get_db() -> AsyncIterator[AsyncSession]:
 
 async def init_db() -> None:
     """Create database tables and indexes on startup (idempotent)."""
+    import app.models  # noqa: F401  (register ORM metadata before create_all)
+
     engine = get_engine()
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
